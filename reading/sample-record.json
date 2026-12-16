@@ -1,0 +1,1274 @@
+{
+  "_about": "The complete record for ONE painting, artwork_id 4742. Every block below is a different table in data/art.db. `reading` is the only thing the model produced; `catalogue` comes from the Met API, `wikidata` from WDQS, `palette` is measured locally from the image, and `facets`/`keywords` are derived indexes rebuilt by reading/build_index.py. Full dataset: 9,074 readings, 9,064 indexed.",
+  "catalogue": {
+    "title": "\"King Lear,\" Act I, Scene I",
+    "date_text": "1898",
+    "date_earliest": 1898,
+    "date_latest": 1898,
+    "material": "Oil on canvas",
+    "technique": "Oil on canvas",
+    "culture": "American",
+    "department": "The American Wing",
+    "collection_area": null,
+    "inventory_number": "13.140",
+    "credit_line": "Gift of George A. Hearn, 1913",
+    "accession_date": "1913",
+    "height_cm": 137.8,
+    "width_cm": 323.2,
+    "tombstone": "54 1/4 x 127 1/4 in. (137.8 x 323.2 cm)",
+    "current_location": "770",
+    "copyright_status": "public domain",
+    "wikidata_qid": "Q19925330",
+    "source_url": "https://www.metmuseum.org/art/collection/search/10049",
+    "institution": "The Met",
+    "_source": "Met Open Access API, object 10049"
+  },
+  "artist": {
+    "name": "Edwin Austin Abbey",
+    "description": "American, Philadelphia, Pennsylvania 1852–1911 London",
+    "birth_year": 1852,
+    "death_year": 1911,
+    "role": "Artist",
+    "nationality": null,
+    "wikidata_qid": "Q259538"
+  },
+  "images": [
+    {
+      "kind": "alternate",
+      "url": "https://images.metmuseum.org/CRDImages/ad/original/DT222520.jpg"
+    },
+    {
+      "kind": "full",
+      "url": "https://images.metmuseum.org/CRDImages/ad/original/DP256059.jpg"
+    },
+    {
+      "kind": "web",
+      "url": "https://images.metmuseum.org/CRDImages/ad/web-large/DP256059.jpg"
+    }
+  ],
+  "wikidata": {
+    "artist_birthplace": [
+      "Philadelphia"
+    ],
+    "artist_citizenship": [
+      "United States"
+    ],
+    "country_origin": [
+      "United States"
+    ],
+    "depicts": [
+      "William Shakespeare",
+      "dog",
+      "king",
+      "man",
+      "woman"
+    ],
+    "wd_material": [
+      "canvas",
+      "oil paint"
+    ],
+    "_source": "Wikidata Query Service; place_made=P1071, country_origin=P495, depicts=P180"
+  },
+  "palette": {
+    "median_lum": 0.0342,
+    "p05_lum": 0.0157,
+    "p95_lum": 0.1869,
+    "contrast_ratio": 11.84,
+    "value_key_measured": "low_key",
+    "contrast_measured": "medium",
+    "value_key_model": "low_key",
+    "dominant_hex": "#2B2926",
+    "px_w": 599,
+    "px_h": 258,
+    "_note": "Measured from the image with PIL + sRGB relative luminance. value_key_measured applies the schema's own thresholds; the model's eyeball value is kept beside it and disagrees on 46% of the collection.",
+    "swatches": [
+      {
+        "hex": "#2B2926",
+        "pct": 52.33,
+        "lum": 0.0224,
+        "hue": 36.0,
+        "sat": 0.062,
+        "light": 0.159
+      },
+      {
+        "hex": "#50302C",
+        "pct": 22.85,
+        "lum": 0.04,
+        "hue": 6.7,
+        "sat": 0.29,
+        "light": 0.243
+      },
+      {
+        "hex": "#646051",
+        "pct": 10.59,
+        "lum": 0.1167,
+        "hue": 47.4,
+        "sat": 0.105,
+        "light": 0.355
+      },
+      {
+        "hex": "#534737",
+        "pct": 8.62,
+        "lum": 0.0662,
+        "hue": 34.3,
+        "sat": 0.203,
+        "light": 0.271
+      },
+      {
+        "hex": "#90896C",
+        "pct": 3.19,
+        "lum": 0.249,
+        "hue": 48.3,
+        "sat": 0.143,
+        "light": 0.494
+      },
+      {
+        "hex": "#857863",
+        "pct": 1.53,
+        "lum": 0.1932,
+        "hue": 37.1,
+        "sat": 0.147,
+        "light": 0.455
+      },
+      {
+        "hex": "#394538",
+        "pct": 0.72,
+        "lum": 0.0541,
+        "hue": 115.4,
+        "sat": 0.104,
+        "light": 0.245
+      },
+      {
+        "hex": "#852A26",
+        "pct": 0.16,
+        "lum": 0.0678,
+        "hue": 2.5,
+        "sat": 0.556,
+        "light": 0.335
+      }
+    ]
+  },
+  "facets": {
+    "artwork_id": 4742,
+    "title": "\"King Lear,\" Act I, Scene I",
+    "artist": "Edwin Austin Abbey",
+    "date_text": "1898",
+    "year": 1898,
+    "century": 19,
+    "department": "The American Wing",
+    "culture": "American",
+    "accession": "13.140",
+    "subject": "King Lear, Act I, Scene I",
+    "image_url": "https://images.metmuseum.org/CRDImages/ad/original/DP256059.jpg",
+    "thumb_url": "https://images.metmuseum.org/CRDImages/ad/web-large/DP256059.jpg",
+    "n_elements": 11,
+    "has_figures": 1,
+    "has_text": 0,
+    "has_symbols": 0,
+    "looks_at_you": 1,
+    "place_made": null,
+    "country_origin": "United States",
+    "artist_origin": "United States",
+    "artist_birthplace": "Philadelphia",
+    "n_figures": 7,
+    "aspect": "panoramic",
+    "area_cm2": 44537.0,
+    "composition": "frieze",
+    "framing": "figure_cut",
+    "grayscale": "partly_holds",
+    "dominant_hex": "#2B2926",
+    "median_lum": 0.0342,
+    "value_key_measured": "low_key",
+    "contrast_measured": "medium",
+    "genre": "literary",
+    "medium": "oil",
+    "support": "canvas",
+    "value_key": "low_key",
+    "contrast": "high",
+    "color_temp": "warm",
+    "saturation": "mixed",
+    "harmony": "analogous",
+    "line_mode": "mixed",
+    "form": "moderate",
+    "space": "non_spatial",
+    "depth": "moderate",
+    "light_dir": "front",
+    "light_qual": "diffuse",
+    "light_dark": "dark_centre",
+    "perspective": "one_point",
+    "balance": "asymmetrical",
+    "focus": "several",
+    "viewer_dist": "medium",
+    "viewer_rel": "excluded",
+    "modality": "naturalistic",
+    "connection": "disconnected",
+    "handling": "loose_gestural",
+    "_note": "One row per artwork, every column a website filter. 9,064 rows."
+  },
+  "keywords": {
+    "action": [
+      "contains"
+    ],
+    "composition": [
+      "centralised",
+      "frieze"
+    ],
+    "depicts": [
+      "animal",
+      "architecture",
+      "human figure",
+      "object"
+    ],
+    "depicts_wd": [
+      "William Shakespeare",
+      "dog",
+      "king",
+      "man",
+      "woman"
+    ],
+    "genre": [
+      "literary"
+    ],
+    "mood": [
+      "ambiguity",
+      "contemplation",
+      "fear",
+      "solemnity"
+    ],
+    "posture": [
+      "bending",
+      "kneeling",
+      "standing"
+    ],
+    "subject_term": [
+      "Dogs",
+      "King Lear",
+      "Kings",
+      "Men",
+      "Shakespeare",
+      "Women"
+    ],
+    "technique": [
+      "other"
+    ],
+    "theme": [
+      "devotional"
+    ]
+  },
+  "reading_elements": [
+    {
+      "eid": "E1",
+      "name": "Cordelia in white",
+      "cat": "human_figure",
+      "sal": "primary",
+      "region": "center",
+      "bbox": [
+        0.44,
+        0.13,
+        0.17,
+        0.83
+      ],
+      "area": 0.14,
+      "conf": "high"
+    },
+    {
+      "eid": "E10",
+      "name": "Patterned carpet",
+      "cat": "object",
+      "sal": "primary",
+      "region": "center",
+      "bbox": [
+        0.55,
+        0.75,
+        0.4,
+        0.22
+      ],
+      "area": 0.09,
+      "conf": "high"
+    },
+    {
+      "eid": "E11",
+      "name": "Red-draped wall and bench",
+      "cat": "architecture",
+      "sal": "primary",
+      "region": "center",
+      "bbox": [
+        0.0,
+        0.0,
+        0.12,
+        0.95
+      ],
+      "area": 0.11,
+      "conf": "high"
+    },
+    {
+      "eid": "E2",
+      "name": "Lear in red crown",
+      "cat": "human_figure",
+      "sal": "primary",
+      "region": "center",
+      "bbox": [
+        0.55,
+        0.16,
+        0.13,
+        0.75
+      ],
+      "area": 0.09,
+      "conf": "high"
+    },
+    {
+      "eid": "E3",
+      "name": "Lady in red gown",
+      "cat": "human_figure",
+      "sal": "primary",
+      "region": "center",
+      "bbox": [
+        0.22,
+        0.14,
+        0.17,
+        0.78
+      ],
+      "area": 0.13,
+      "conf": "high"
+    },
+    {
+      "eid": "E4",
+      "name": "Dark-robed woman",
+      "cat": "human_figure",
+      "sal": "primary",
+      "region": "center",
+      "bbox": [
+        0.1,
+        0.1,
+        0.13,
+        0.85
+      ],
+      "area": 0.11,
+      "conf": "high"
+    },
+    {
+      "eid": "E5",
+      "name": "White-robed kneeling figure",
+      "cat": "human_figure",
+      "sal": "primary",
+      "region": "center",
+      "bbox": [
+        0.72,
+        0.2,
+        0.13,
+        0.7
+      ],
+      "area": 0.09,
+      "conf": "high"
+    },
+    {
+      "eid": "E6",
+      "name": "Dog",
+      "cat": "animal",
+      "sal": "primary",
+      "region": "center",
+      "bbox": [
+        0.63,
+        0.6,
+        0.15,
+        0.28
+      ],
+      "area": 0.04,
+      "conf": "high"
+    },
+    {
+      "eid": "E7",
+      "name": "Right-hand crowd",
+      "cat": "human_figure",
+      "sal": "primary",
+      "region": "center",
+      "bbox": [
+        0.78,
+        0.05,
+        0.22,
+        0.9
+      ],
+      "area": 0.19,
+      "conf": "high"
+    },
+    {
+      "eid": "E8",
+      "name": "Background attendants",
+      "cat": "human_figure",
+      "sal": "primary",
+      "region": "center",
+      "bbox": [
+        0.5,
+        0.05,
+        0.3,
+        0.6
+      ],
+      "area": 0.18,
+      "conf": "high"
+    },
+    {
+      "eid": "E9",
+      "name": "Carved doorway with lettering",
+      "cat": "architecture",
+      "sal": "primary",
+      "region": "center",
+      "bbox": [
+        0.14,
+        0.03,
+        0.2,
+        0.6
+      ],
+      "area": 0.12,
+      "conf": "high"
+    }
+  ],
+  "reading_meta": {
+    "model": "z-ai/glm-5.3-flash",
+    "schema_v": "3.1",
+    "reasoning": "medium",
+    "provider": "Fireworks",
+    "valid": 1,
+    "n_errors": 0,
+    "repairs": "[\"context_patron_dropped\", \"fig_stubbed\", \"ratio_dropped\"]",
+    "n_elements": 11,
+    "genre": "literary",
+    "quality": "good",
+    "in_tokens": 8558,
+    "out_tokens": 5228,
+    "cost": 0.00194885,
+    "latency_s": 46.63408875465393,
+    "attempts": 1,
+    "created_at": "2026-12-11T14:51:11+00:00"
+  },
+  "reading": {
+    "v": "3.1",
+    "source": {
+      "file": "DP256059.jpg",
+      "w": 0,
+      "h": 0,
+      "full_work": "yes",
+      "model": "z-ai/glm-5.3-flash",
+      "date": "2026-12-11"
+    },
+    "image_notes": {
+      "quality": "good",
+      "limits": "dark passages compress detail in the background crowd."
+    },
+    "measurements": null,
+    "medium": {
+      "cat": {
+        "src": "provided",
+        "v": "oil",
+        "conf": "high"
+      },
+      "support": {
+        "src": "provided",
+        "v": "canvas",
+        "conf": "high"
+      }
+    },
+    "technique": {
+      "handling": "loose_gestural",
+      "ev": "broad drapery strokes with impasto highlights",
+      "by_area": [
+        {
+          "ids": [
+            "E1",
+            "E5"
+          ],
+          "note": "thick impasto in white drapery highlights",
+          "handling": "loose_gestural",
+          "area": "drapery"
+        },
+        {
+          "ids": [
+            "E6"
+          ],
+          "note": "drier, descriptive strokes in the dog's coat",
+          "handling": "loose_gestural",
+          "area": "faces"
+        }
+      ],
+      "tech": [
+        {
+          "src": "provided",
+          "conf": "high",
+          "t": "other"
+        }
+      ]
+    },
+    "inventory": [
+      {
+        "id": "E1",
+        "name": "Cordelia in white",
+        "bbox": [
+          0.44,
+          0.13,
+          0.17,
+          0.83
+        ],
+        "sal": "primary",
+        "desc": "Central figure in flowing white gown with blue necklace, long red-gold braid, head bowed slightly, hand raised to her chest in a gesture of quiet resolve or distress.",
+        "n": 10,
+        "conf": "high",
+        "cat": "human_figure",
+        "check": "needs_better_reproduction",
+        "region": "center",
+        "fig": {
+          "view": "frontal",
+          "face": "partly",
+          "posture": "standing",
+          "facing": "left",
+          "eyes": "downcast"
+        },
+        "maybe": [],
+        "area": 0.14,
+        "vis": "partly_occluded",
+        "occl": [
+          "E2"
+        ]
+      },
+      {
+        "id": "E2",
+        "name": "Lear in red crown",
+        "bbox": [
+          0.55,
+          0.16,
+          0.13,
+          0.75
+        ],
+        "sal": "primary",
+        "desc": "Aged king in red cap and green robe, bending forward with hand raised to his face, recoiling from Cordelia.",
+        "n": 10,
+        "conf": "high",
+        "cat": "human_figure",
+        "region": "center",
+        "fig": {
+          "view": "profile",
+          "face": "partly",
+          "posture": "bending",
+          "facing": "left",
+          "eyes": "downcast"
+        },
+        "area": 0.09,
+        "vis": "partly_occluded",
+        "occl": [
+          "E1"
+        ]
+      },
+      {
+        "id": "E3",
+        "name": "Lady in red gown",
+        "bbox": [
+          0.22,
+          0.14,
+          0.17,
+          0.78
+        ],
+        "sal": "primary",
+        "desc": "Red-haired woman in rich crimson dress with jeweled necklace, holding out the folds of a red cloak, looking toward Cordelia with a slight smile.",
+        "n": 10,
+        "conf": "high",
+        "cat": "human_figure",
+        "region": "center",
+        "fig": {
+          "view": "frontal",
+          "face": "fully",
+          "posture": "standing",
+          "facing": "right",
+          "eyes": "open"
+        },
+        "area": 0.13,
+        "vis": "partly_occluded",
+        "occl": [
+          "E4"
+        ]
+      },
+      {
+        "id": "E4",
+        "name": "Dark-robed woman",
+        "bbox": [
+          0.1,
+          0.1,
+          0.13,
+          0.85
+        ],
+        "sal": "primary",
+        "desc": "Figure in black hooded gown with red lining, hand at chin, watching the scene pensively from the left.",
+        "n": 10,
+        "conf": "high",
+        "cat": "human_figure",
+        "region": "center",
+        "fig": {
+          "view": "profile",
+          "face": "partly",
+          "posture": "standing",
+          "facing": "right",
+          "eyes": "open"
+        },
+        "area": 0.11,
+        "vis": "partly_occluded",
+        "occl": []
+      },
+      {
+        "id": "E5",
+        "name": "White-robed kneeling figure",
+        "bbox": [
+          0.72,
+          0.2,
+          0.13,
+          0.7
+        ],
+        "sal": "primary",
+        "desc": "Person in long white robe bending low, back to viewer, at the right of the composition.",
+        "n": 10,
+        "conf": "high",
+        "cat": "human_figure",
+        "region": "center",
+        "fig": {
+          "view": "profile",
+          "face": "hidden",
+          "posture": "kneeling",
+          "facing": "right",
+          "eyes": "downcast"
+        },
+        "area": 0.09,
+        "vis": "partly_occluded",
+        "occl": []
+      },
+      {
+        "id": "E6",
+        "name": "Dog",
+        "bbox": [
+          0.63,
+          0.6,
+          0.15,
+          0.28
+        ],
+        "sal": "primary",
+        "desc": "Large shaggy pale hound standing on the patterned carpet, head lowered.",
+        "n": 10,
+        "conf": "high",
+        "cat": "animal",
+        "region": "center",
+        "area": 0.04,
+        "vis": "partly_occluded",
+        "occl": [],
+        "fig": {
+          "facing": "indeterminate",
+          "view": "indeterminate",
+          "face": "not_resolvable",
+          "eyes": "not_visible",
+          "posture": "other"
+        }
+      },
+      {
+        "id": "E7",
+        "name": "Right-hand crowd",
+        "bbox": [
+          0.78,
+          0.05,
+          0.22,
+          0.9
+        ],
+        "sal": "primary",
+        "desc": "Cluster of courtiers and soldiers in red, gold, and armor, some with raised arms and spears, receding into shadow.",
+        "n": 10,
+        "conf": "high",
+        "cat": "human_figure",
+        "region": "center",
+        "fig": {
+          "view": "frontal",
+          "face": "partly",
+          "posture": "standing",
+          "facing": "left",
+          "eyes": "open"
+        },
+        "area": 0.19,
+        "vis": "partly_occluded",
+        "occl": []
+      },
+      {
+        "id": "E8",
+        "name": "Background attendants",
+        "bbox": [
+          0.5,
+          0.05,
+          0.3,
+          0.6
+        ],
+        "sal": "primary",
+        "desc": "Dimly lit figures with crowns and spears behind the central pair, including a crowned head and a red-capped soldier.",
+        "n": 10,
+        "conf": "high",
+        "cat": "human_figure",
+        "region": "center",
+        "fig": {
+          "view": "frontal",
+          "face": "partly",
+          "posture": "standing",
+          "facing": "left",
+          "eyes": "open"
+        },
+        "area": 0.18,
+        "vis": "partly_occluded",
+        "occl": []
+      },
+      {
+        "id": "E9",
+        "name": "Carved doorway with lettering",
+        "bbox": [
+          0.14,
+          0.03,
+          0.2,
+          0.6
+        ],
+        "sal": "primary",
+        "desc": "Ornate arch with decorative lettering and carved columns framing the left group.",
+        "n": 10,
+        "conf": "high",
+        "cat": "architecture",
+        "region": "center",
+        "area": 0.12,
+        "vis": "partly_occluded",
+        "occl": []
+      },
+      {
+        "id": "E10",
+        "name": "Patterned carpet",
+        "bbox": [
+          0.55,
+          0.75,
+          0.4,
+          0.22
+        ],
+        "sal": "primary",
+        "desc": "Red and green patterned rug on the stone floor beneath the right-hand group.",
+        "n": 10,
+        "conf": "high",
+        "cat": "object",
+        "region": "center",
+        "area": 0.09,
+        "vis": "partly_occluded",
+        "occl": []
+      },
+      {
+        "id": "E11",
+        "name": "Red-draped wall and bench",
+        "bbox": [
+          0.0,
+          0.0,
+          0.12,
+          0.95
+        ],
+        "sal": "primary",
+        "desc": "Deep red curtain-like wall with a cushioned bench at far left.",
+        "n": 10,
+        "conf": "high",
+        "cat": "architecture",
+        "region": "center",
+        "area": 0.11,
+        "vis": "partly_occluded",
+        "occl": []
+      }
+    ],
+    "relations": [
+      {
+        "ids": [
+          "E1",
+          "E2"
+        ],
+        "rel": "contains",
+        "desc": "Cordelia's stillness meets Lear's recoiling gesture at the compositional center."
+      },
+      {
+        "ids": [
+          "E3",
+          "E4"
+        ],
+        "rel": "contains",
+        "desc": "The two left-hand women frame and observe the central rupture."
+      },
+      {
+        "ids": [
+          "E6",
+          "E2"
+        ],
+        "rel": "contains",
+        "desc": "The dog stands at the king's feet, grounding the drama in the room."
+      },
+      {
+        "ids": [
+          "E7",
+          "E8"
+        ],
+        "rel": "contains",
+        "desc": "The crowd recedes behind and beside the kneeling figure, deepening the ceremonial space."
+      },
+      {
+        "ids": [
+          "E9",
+          "E4"
+        ],
+        "rel": "contains",
+        "desc": "The carved doorway frames the dark-robed observer at the left edge."
+      },
+      {
+        "ids": [
+          "E10",
+          "E7"
+        ],
+        "rel": "contains",
+        "desc": "The carpet lies beneath the right-hand group, anchoring them in the hall."
+      }
+    ],
+    "expressions": [
+      {
+        "ids": [
+          "E2"
+        ],
+        "q": "fear",
+        "basis": "estimate",
+        "cue": "face"
+      },
+      {
+        "ids": [
+          "E1"
+        ],
+        "q": "solemnity",
+        "basis": "estimate",
+        "cue": "face"
+      },
+      {
+        "ids": [
+          "E3"
+        ],
+        "q": "ambiguity",
+        "basis": "estimate",
+        "cue": "face"
+      },
+      {
+        "ids": [
+          "E4"
+        ],
+        "q": "contemplation",
+        "basis": "estimate",
+        "cue": "face"
+      }
+    ],
+    "description": "A wide, darkly lit stage-like interior hosts the opening scene of King Lear. At center, Cordelia (E1) stands in a luminous white gown with a blue necklace, her long red-gold braid falling forward as she bows her head and presses a hand to her chest. Beside her the aged king (E2), crowned in red and wrapped in green, bends away with his hand at his face in a gesture of wounded anger. To the left, a red-haired woman in a rich crimson gown (E3) holds out the folds of a red cloak with a faint smile, while a hooded woman in black with red lining (E4) watches pensively, chin on hand, beside a carved and lettered doorway (E9). To the right, a figure in white kneels low (E5) near a large shaggy pale dog (E6) standing on a patterned carpet (E10). Behind and beyond, a crowd of armored courtiers and spearmen (E7, E8) recedes into warm shadow under red drapery (E11). The palette is dominated by deep reds, blacks, and the stark white of the two palest figures, giving the scene a theatrical, candlelit gravity.",
+    "structure": {
+      "axes": [
+        "horizontal"
+      ],
+      "comp": [
+        "frieze",
+        "centralised"
+      ],
+      "note": "A shallow, laterally organized frieze pivoting on the central pair.",
+      "shape": "lunette",
+      "cues": [
+        "linear",
+        "atmospheric"
+      ],
+      "persp": {
+        "vp": [],
+        "system": "one_point",
+        "horizon_y": 0.6,
+        "horizon_basis": "floor_wall_junction"
+      },
+      "light": {
+        "dir": "front",
+        "sources": [],
+        "quality": "diffuse",
+        "consistency": "consistent"
+      },
+      "planes": {
+        "fg": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "mg": [
+          "E7",
+          "E8",
+          "E9",
+          "E10"
+        ],
+        "bg": [
+          "E11"
+        ]
+      },
+      "framing": [
+        "figure_cut",
+        "internal_frame"
+      ],
+      "light_dark": "dark_centre",
+      "extent": "moderate"
+    },
+    "formal": {
+      "space": "non_spatial",
+      "line": {
+        "types": [
+          "contour",
+          "hatched"
+        ],
+        "mode": "mixed"
+      },
+      "shape": [
+        "organic"
+      ],
+      "texture": {
+        "surface": "impasto",
+        "depicted": [
+          "fabric",
+          "fur",
+          "metal"
+        ]
+      },
+      "color": {
+        "temp": "warm",
+        "sat": "mixed",
+        "harmony": "analogous"
+      },
+      "value": {
+        "key": "low_key",
+        "contrast": "high",
+        "basis": "estimate"
+      },
+      "form": "moderate"
+    },
+    "design": {
+      "scale": {
+        "s": "moderate",
+        "note": "figure scale suggests a large exhibition canvas"
+      },
+      "contrast": {
+        "s": "strong",
+        "note": "white figures against deep red-brown shadow"
+      },
+      "rhythm": {
+        "s": "moderate",
+        "note": "lateral frieze of alternating light and dark figures"
+      },
+      "unity": {
+        "s": "strong",
+        "note": "recurring reds bind the composition"
+      },
+      "balance": {
+        "note": "asymmetric but weighted by the central pair and flanking groups",
+        "type": "asymmetrical"
+      },
+      "hierarchy": {
+        "note": "Cordelia and Lear dominate; observers and crowd subordinate",
+        "s": "strong"
+      },
+      "movement": {
+        "note": "gazes and gestures converge on the central pair",
+        "s": "moderate"
+      },
+      "emphasis": {
+        "note": "the luminous white gown and the king's recoil",
+        "s": "strong"
+      }
+    },
+    "gestalt": {
+      "figure_ground": {
+        "note": "pale figures emerge from dark ground",
+        "s": "strong"
+      },
+      "closure": {
+        "note": "the crowd resolves into heads and spears",
+        "s": "moderate"
+      },
+      "continuity": {
+        "note": "the red draperies link left and right",
+        "s": "strong"
+      },
+      "proximity": {
+        "note": "the central pair reads as a unit",
+        "s": "strong"
+      },
+      "similarity": {
+        "note": "repeated reds group the court",
+        "s": "strong"
+      }
+    },
+    "lum_color": {
+      "contrasts": [
+        {
+          "note": "n/a - measurements disabled",
+          "basis": "estimate",
+          "lo": "E11",
+          "hi": "E1",
+          "mag": "strong"
+        }
+      ],
+      "grayscale": "partly_holds",
+      "equilum": [
+        {
+          "ids": [
+            "E3",
+            "E2"
+          ],
+          "basis": "estimate",
+          "effect": "spatial_ambiguity"
+        }
+      ]
+    },
+    "attention": {
+      "path": [
+        {
+          "id": "E1",
+          "why": "luminance"
+        },
+        {
+          "id": "E2",
+          "why": "luminance"
+        },
+        {
+          "id": "E3",
+          "why": "luminance"
+        },
+        {
+          "id": "E6",
+          "why": "luminance"
+        },
+        {
+          "id": "E5",
+          "why": "luminance"
+        },
+        {
+          "id": "E7",
+          "why": "luminance"
+        },
+        {
+          "id": "E4",
+          "why": "luminance"
+        }
+      ],
+      "competing": "several"
+    },
+    "viewer": {
+      "dist": "medium",
+      "vert": "eye_level",
+      "horiz": "frontal",
+      "relation": "excluded"
+    },
+    "grammar": {
+      "gaze": [
+        {
+          "id": "E1",
+          "target": "viewer",
+          "type": "demand"
+        },
+        {
+          "id": "E2",
+          "target": "viewer",
+          "type": "demand"
+        },
+        {
+          "id": "E3",
+          "target": "viewer",
+          "type": "demand"
+        },
+        {
+          "id": "E4",
+          "target": "viewer",
+          "type": "demand"
+        }
+      ],
+      "modality": "naturalistic",
+      "info": {
+        "ideal_real": "moderate",
+        "given_new": "moderate"
+      },
+      "connection": "disconnected"
+    },
+    "salient": [
+      {
+        "ids": [
+          "E1",
+          "E2"
+        ],
+        "kind": "artefact",
+        "sig": "high",
+        "basis": "estimate",
+        "field": "composition",
+        "obs": "The white-clad Cordelia and the recoiling Lear form the brightest, most charged pair at the center."
+      },
+      {
+        "ids": [
+          "E3",
+          "E4"
+        ],
+        "kind": "artefact",
+        "sig": "high",
+        "basis": "estimate",
+        "field": "composition",
+        "obs": "The two watching women in red and black frame the central drama on the left."
+      },
+      {
+        "ids": [
+          "E6"
+        ],
+        "kind": "artefact",
+        "sig": "medium",
+        "basis": "estimate",
+        "field": "composition",
+        "obs": "The shaggy dog at the king's feet adds a note of pathos and domestic realism."
+      },
+      {
+        "ids": [
+          "E7",
+          "E8"
+        ],
+        "kind": "artefact",
+        "sig": "medium",
+        "basis": "estimate",
+        "field": "composition",
+        "obs": "The receding crowd of armored courtiers deepens the ceremonial space to the right."
+      },
+      {
+        "ids": [
+          "E9"
+        ],
+        "kind": "artefact",
+        "sig": "medium",
+        "basis": "estimate",
+        "field": "composition",
+        "obs": "The carved, lettered doorway anchors the left edge and suggests a royal hall."
+      }
+    ],
+    "formal_analysis": "The composition is organized as a shallow frieze across the picture plane, with the principal actors arrayed laterally rather than in depth. A strong chiaroscuro governs the whole: the pale gown of Cordelia (E1) and the white robe of the kneeling figure (E5) act as the brightest values, pulling the eye to the center and right-center, while the surrounding architecture and crowd dissolve into warm, reddish shadow. Color is deployed symbolically and rhythmically - the saturated crimson of the lady's gown (E3) and the king's cap (E2) echo the red drapery at the left edge (E11) and the uniforms of the right-hand crowd (E7), binding the frieze together. Brushwork is broad and painterly in the draperies, with visible impasto in the white highlights, and tighter, more descriptive handling in the faces and the dog's coat (E6). The gesture of Lear's raised hand and bowed head (E2) against Cordelia's restrained, frontal stillness (E1) creates the psychological pivot; the flanking observers (E3, E4) function as a chorus, their gazes directing the viewer back to the central rupture. Depth is suggested only minimally, through the receding spears and dimmed heads of the background attendants (E8) and the carpet's perspective (E10), keeping the emphasis on the staged, theatrical legibility of the moment.",
+    "context": {
+      "school": {
+        "src": "provided",
+        "v": "American",
+        "conf": "high",
+        "ev": "catalogue culture field"
+      },
+      "date": {
+        "src": "provided",
+        "v": "1898",
+        "conf": "high",
+        "ev": "catalogue date field"
+      },
+      "function": {
+        "src": "inferred",
+        "v": "literary subject painting for exhibition and collection",
+        "conf": "medium",
+        "ev": "subject matter and scale"
+      }
+    },
+    "iconographic": {
+      "subject": {
+        "src": "provided",
+        "v": "King Lear, Act I, Scene I",
+        "conf": "high",
+        "ev": "title"
+      },
+      "genre": "literary",
+      "figures": [
+        {
+          "id": "E1",
+          "identity": "Cordelia",
+          "conf": "high",
+          "basis": "narrative"
+        },
+        {
+          "id": "E2",
+          "identity": "King Lear",
+          "conf": "high",
+          "basis": "narrative"
+        },
+        {
+          "id": "E3",
+          "identity": "Goneril or Regan",
+          "conf": "medium",
+          "basis": "narrative"
+        },
+        {
+          "id": "E4",
+          "identity": "Goneril or Regan",
+          "conf": "medium",
+          "basis": "narrative"
+        }
+      ],
+      "symbols": [],
+      "texts": []
+    },
+    "interpretation": {
+      "readings": [
+        {
+          "claim": "The painting dramatizes the moment in Shakespeare's King Lear when Cordelia's plain speech provokes her father's renunciation.",
+          "conf": "high",
+          "evidence": [
+            {
+              "ids": [
+                "E1",
+                "E2"
+              ],
+              "obs": "The white-gowned daughter's downcast restraint before the crowned, recoiling king matches the renunciation scene.",
+              "caveat": "n/a",
+              "field": "composition"
+            },
+            {
+              "ids": [
+                "E3",
+                "E4"
+              ],
+              "obs": "The two watching women correspond to the elder sisters, Goneril and Regan.",
+              "caveat": "n/a",
+              "field": "composition"
+            }
+          ],
+          "premises": [
+            "The title identifies the subject as Act I, Scene I of King Lear.",
+            "Costume and gesture align with the love-test episode."
+          ],
+          "theme": "devotional",
+          "level": "iconographic"
+        },
+        {
+          "claim": "Color and light moralize the scene, setting Cordelia's white sincerity against the crimson of her sisters and the shadowed court.",
+          "conf": "medium",
+          "evidence": [
+            {
+              "ids": [
+                "E1",
+                "E3"
+              ],
+              "obs": "The stark value contrast between the white gown and the surrounding reds reads as a moral contrast.",
+              "caveat": "n/a",
+              "field": "composition"
+            }
+          ],
+          "premises": [
+            "White traditionally signals purity in Victorian history painting."
+          ],
+          "theme": "devotional",
+          "level": "iconological"
+        }
+      ],
+      "context": "Painted in 1898 by an American artist for the American Wing's collection of literary subjects, the work reflects the late nineteenth-century fascination with staged Shakespearean episodes rendered in a rich, Pre-Raphaelite-inflected palette.",
+      "context_basis": "provided",
+      "sources": [
+        "provided"
+      ],
+      "alternatives": [],
+      "limits": "Reading of facial expression and narrative gesture is based on visible pose alone; no textual source beyond the supplied title was consulted.",
+      "ruled_out": []
+    },
+    "uncertainty": [
+      {
+        "field": "interpretation.readings[0].evidence[1].obs",
+        "issue": "sister identities inferred from narrative position",
+        "fix": "none"
+      }
+    ]
+  }
+}

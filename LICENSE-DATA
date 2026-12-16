@@ -1,0 +1,34 @@
+# Data licence
+
+Everything in `data/export/` is released under
+Creative Commons Zero v1.0 Universal (CC0 1.0) — public domain dedication.
+Full text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+You may copy, modify, distribute and use it, including commercially, without
+asking and without attribution. Attribution is appreciated, not required.
+
+## Why CC0
+
+Both upstream sources are already CC0:
+
+* The Metropolitan Museum of Art Open Access
+  https://www.metmuseum.org/information/terms-and-conditions/open-access
+* The Cleveland Museum of Art Open Access
+  https://www.clevelandart.org/open-access
+
+Wikidata facts in `wd_facts.csv.gz` are CC0 by Wikidata's own licence.
+
+## What the readings are
+
+The contents of `readings.jsonl.gz` and everything derived from it were
+produced by a vision-language model, not by curators. They are observations and
+inferences, not curatorial authority. Every claim carries its own `src`
+(`provided` / `observed` / `inferred`) and `conf` (`high` / `medium` / `low`) so
+you can filter to what the model actually saw. See the accuracy notes in
+README.md before citing any field.
+
+## Images
+
+No image files are included. `images.csv.gz` holds URLs pointing at the
+museums' own servers; those images are CC0 under the terms above, but the
+hosting is the museums' and is not guaranteed to be stable.

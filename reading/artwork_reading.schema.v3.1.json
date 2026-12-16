@@ -1,0 +1,2081 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://artwork-reading.schema/3.1",
+ "title": "artwork_reading",
+ "description": "Reading of one artwork image. Code fills source and measurements; then observe; then interpret. Numbers only in measurements; identity words only in maybe, iconographic, interpretation, context. Omit fields at their default.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "v",
+  "source",
+  "image_notes",
+  "measurements",
+  "medium",
+  "technique",
+  "inventory",
+  "relations",
+  "expressions",
+  "description",
+  "structure",
+  "formal",
+  "design",
+  "gestalt",
+  "lum_color",
+  "attention",
+  "viewer",
+  "grammar",
+  "salient",
+  "formal_analysis",
+  "context",
+  "iconographic",
+  "interpretation",
+  "uncertainty"
+ ],
+ "$defs": {
+  "conf": {
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ],
+   "$anchor": "conf"
+  },
+  "src": {
+   "enum": [
+    "provided",
+    "observed",
+    "inferred",
+    "unknown"
+   ],
+   "$anchor": "src"
+  },
+  "strength": {
+   "enum": [
+    "strong",
+    "moderate",
+    "weak",
+    "absent"
+   ],
+   "$anchor": "strength"
+  },
+  "basis": {
+   "enum": [
+    "measured",
+    "estimate"
+   ],
+   "description": "measured = from 'measurements'; estimate = by eye, no numbers.",
+   "$anchor": "basis"
+  },
+  "note": {
+   "type": "string",
+   "maxLength": 240,
+   "$anchor": "note"
+  },
+  "ids": {
+   "items": {
+    "type": "string",
+    "pattern": "^E[0-9]+$"
+   },
+   "$anchor": "ids"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^E[0-9]+$",
+   "$anchor": "id"
+  },
+  "u": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1,
+   "$anchor": "u"
+  },
+  "pt": {
+   "items": {
+    "type": "number"
+   },
+   "minItems": 2,
+   "maxItems": 2,
+   "$anchor": "pt"
+  },
+  "bbox": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "items": {
+    "$ref": "#u"
+   },
+   "minItems": 4,
+   "maxItems": 4,
+   "description": "[x,y,w,h], 0-1 from top-left; null if diffuse.",
+   "$anchor": "bbox"
+  },
+  "hex": {
+   "type": "string",
+   "pattern": "^#[0-9A-F]{6}$",
+   "$anchor": "hex"
+  },
+  "region": {
+   "enum": [
+    "top-left",
+    "top-center",
+    "top-right",
+    "middle-left",
+    "center",
+    "middle-right",
+    "bottom-left",
+    "bottom-center",
+    "bottom-right",
+    "full-field",
+    "multiple"
+   ],
+   "$anchor": "region"
+  },
+  "means": {
+   "items": {
+    "enum": [
+     "value",
+     "colour",
+     "saturation",
+     "size",
+     "isolation",
+     "placement",
+     "line",
+     "repetition",
+     "gaze",
+     "gesture",
+     "detail",
+     "texture",
+     "spacing",
+     "framing",
+     "other"
+    ]
+   },
+   "$anchor": "means"
+  },
+  "handling": {
+   "enum": [
+    "invisible_finish",
+    "controlled_visible",
+    "loose_gestural",
+    "mechanical",
+    "mixed",
+    "indeterminable"
+   ],
+   "$anchor": "handling"
+  },
+  "judg": {
+   "required": [
+    "s"
+   ],
+   "properties": {
+    "s": {
+     "$ref": "#strength"
+    },
+    "means": {
+     "$ref": "#means"
+    },
+    "ids": {
+     "$ref": "#ids"
+    },
+    "note": {
+     "$ref": "#note"
+    }
+   },
+   "$anchor": "judg"
+  },
+  "sv": {
+   "required": [
+    "v",
+    "src",
+    "conf"
+   ],
+   "properties": {
+    "v": {
+     "type": "string"
+    },
+    "src": {
+     "$ref": "#src"
+    },
+    "conf": {
+     "$ref": "#conf"
+    }
+   },
+   "$anchor": "sv"
+  },
+  "claim": {
+   "description": "Omit the claim entirely when unknown. Never 'Untitled' or empty strings.",
+   "required": [
+    "v",
+    "src",
+    "conf",
+    "ev"
+   ],
+   "properties": {
+    "v": {
+     "type": "string",
+     "minLength": 1
+    },
+    "src": {
+     "enum": [
+      "provided",
+      "observed",
+      "inferred"
+     ]
+    },
+    "conf": {
+     "$ref": "#conf"
+    },
+    "ev": {
+     "type": "string"
+    }
+   },
+   "$anchor": "claim"
+  }
+ },
+ "properties": {
+  "v": {
+   "const": "3.1"
+  },
+  "source": {
+   "required": [
+    "file",
+    "w",
+    "h",
+    "full_work",
+    "model",
+    "date"
+   ],
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "w": {
+     "type": "integer"
+    },
+    "h": {
+     "type": "integer"
+    },
+    "sha256": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string"
+    },
+    "full_work": {
+     "enum": [
+      "yes",
+      "no",
+      "unknown"
+     ]
+    },
+    "model": {
+     "type": "string"
+    },
+    "date": {
+     "type": "string"
+    },
+    "crops": {
+     "$ref": "#ids"
+    },
+    "meta": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Provided catalogue data; cite as src 'provided'."
+    }
+   }
+  },
+  "image_notes": {
+   "required": [
+    "quality",
+    "limits"
+   ],
+   "properties": {
+    "quality": {
+     "enum": [
+      "good",
+      "fair",
+      "poor"
+     ]
+    },
+    "limits": {
+     "type": "string"
+    },
+    "artefacts": {
+     "items": {
+      "enum": [
+       "compression",
+       "colour_cast",
+       "darkening",
+       "glare",
+       "weave",
+       "low_res",
+       "possible_crop"
+      ]
+     }
+    }
+   }
+  },
+  "measurements": {
+   "description": "By code only; null if not run.",
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "required": [
+      "tool",
+      "global",
+      "palette"
+     ],
+     "properties": {
+      "tool": {
+       "type": "string"
+      },
+      "global": {
+       "required": [
+        "median",
+        "p05",
+        "p95"
+       ],
+       "properties": {
+        "median": {
+         "$ref": "#u"
+        },
+        "p05": {
+         "$ref": "#u"
+        },
+        "p95": {
+         "$ref": "#u"
+        }
+       }
+      },
+      "palette": {
+       "maxItems": 12,
+       "description": "Sums to 100 excluding entries with mask:true (small accents).",
+       "items": {
+        "required": [
+         "hex",
+         "label",
+         "pct",
+         "lum",
+         "ids"
+        ],
+        "properties": {
+         "hex": {
+          "$ref": "#hex"
+         },
+         "label": {
+          "type": "string"
+         },
+         "pct": {
+          "type": "number"
+         },
+         "lum": {
+          "$ref": "#u"
+         },
+         "ids": {
+          "$ref": "#ids"
+         },
+         "mask": {
+          "const": true
+         }
+        }
+       }
+      },
+      "el_lum": {
+       "description": "Mask or inset box, high percentile; never a box median.",
+       "items": {
+        "required": [
+         "id",
+         "sample",
+         "stat",
+         "lum"
+        ],
+        "properties": {
+         "id": {
+          "$ref": "#id"
+         },
+         "sample": {
+          "enum": [
+           "mask",
+           "polygon",
+           "bbox_inset"
+          ]
+         },
+         "stat": {
+          "enum": [
+           "mean",
+           "p50",
+           "p75",
+           "p90"
+          ]
+         },
+         "lum": {
+          "$ref": "#u"
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "medium": {
+   "required": [
+    "cat",
+    "support"
+   ],
+   "properties": {
+    "cat": {
+     "allOf": [
+      {
+       "$ref": "#sv"
+      },
+      {
+       "properties": {
+        "v": {
+         "enum": [
+          "oil",
+          "tempera",
+          "acrylic",
+          "watercolour",
+          "gouache",
+          "fresco",
+          "drawing",
+          "print",
+          "photograph",
+          "digital",
+          "mixed_media",
+          "other",
+          "unknown"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "support": {
+     "allOf": [
+      {
+       "$ref": "#sv"
+      },
+      {
+       "properties": {
+        "v": {
+         "enum": [
+          "canvas",
+          "panel",
+          "paper",
+          "wall",
+          "metal",
+          "screen",
+          "other",
+          "unknown"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "ev": {
+     "type": "string"
+    }
+   }
+  },
+  "technique": {
+   "required": [
+    "tech",
+    "handling"
+   ],
+   "properties": {
+    "tech": {
+     "items": {
+      "required": [
+       "t",
+       "src",
+       "conf"
+      ],
+      "properties": {
+       "t": {
+        "enum": [
+         "glazing",
+         "impasto",
+         "scumbling",
+         "alla_prima",
+         "sfumato",
+         "underpainting_visible",
+         "hatching",
+         "wash",
+         "dry_brush",
+         "gilding",
+         "other",
+         "indeterminable"
+        ]
+       },
+       "src": {
+        "$ref": "#src"
+       },
+       "conf": {
+        "$ref": "#conf"
+       }
+      }
+     }
+    },
+    "handling": {
+     "$ref": "#handling"
+    },
+    "by_area": {
+     "items": {
+      "required": [
+       "area",
+       "ids",
+       "handling"
+      ],
+      "properties": {
+       "area": {
+        "enum": [
+         "figures",
+         "faces",
+         "drapery",
+         "foreground",
+         "background",
+         "architecture",
+         "specific"
+        ]
+       },
+       "ids": {
+        "$ref": "#ids"
+       },
+       "handling": {
+        "$ref": "#handling"
+       },
+       "note": {
+        "$ref": "#note"
+       }
+      }
+     }
+    },
+    "ev": {
+     "type": "string"
+    }
+   }
+  },
+  "inventory": {
+   "description": "IDs: primary figures left to right, then primary, secondary, background. name/desc: what is visible, not what it is.",
+   "items": {
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "desc",
+     "cat",
+     "region",
+     "bbox",
+     "area",
+     "sal",
+     "conf"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#id"
+     },
+     "name": {
+      "type": "string",
+      "description": "'small red mark', not 'dropped flower'."
+     },
+     "desc": {
+      "type": "string",
+      "description": "Factual: shape, colour, material, position, light."
+     },
+     "cat": {
+      "enum": [
+       "human_figure",
+       "animal",
+       "object",
+       "architecture",
+       "landscape",
+       "vegetation",
+       "sky",
+       "water",
+       "text",
+       "mark",
+       "other"
+      ]
+     },
+     "n": {
+      "oneOf": [
+       {
+        "type": "integer",
+        "minimum": 2
+       },
+       {
+        "items": {
+         "type": "integer"
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "type": "array"
+       }
+      ],
+      "description": "Default 1; [est,min,max] if uncertain."
+     },
+     "region": {
+      "$ref": "#region"
+     },
+     "bbox": {
+      "$ref": "#bbox"
+     },
+     "area": {
+      "type": "number",
+      "description": "% of image."
+     },
+     "vis": {
+      "enum": [
+       "partly_occluded",
+       "largely_occluded",
+       "cropped",
+       "in_shadow",
+       "indistinct"
+      ],
+      "description": "Default fully visible."
+     },
+     "occl": {
+      "$ref": "#ids"
+     },
+     "sal": {
+      "enum": [
+       "primary",
+       "secondary",
+       "background"
+      ]
+     },
+     "conf": {
+      "$ref": "#conf"
+     },
+     "check": {
+      "enum": [
+       "needs_zoom",
+       "needs_better_reproduction"
+      ],
+      "description": "Default legible; unreadable elements carry no symbolism."
+     },
+     "maybe": {
+      "items": {
+       "required": [
+        "label",
+        "conf"
+       ],
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "conf": {
+         "$ref": "#conf"
+        },
+        "basis": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "fig": {
+      "description": "From a zoomed crop; facing must agree with a partner's side.",
+      "required": [
+       "facing",
+       "view",
+       "face",
+       "eyes",
+       "posture"
+      ],
+      "properties": {
+       "facing": {
+        "enum": [
+         "left",
+         "right",
+         "toward_viewer",
+         "away",
+         "three_quarter_left",
+         "three_quarter_right",
+         "various",
+         "indeterminate"
+        ]
+       },
+       "view": {
+        "enum": [
+         "frontal",
+         "three_quarter",
+         "profile",
+         "profile_from_behind",
+         "from_behind",
+         "various",
+         "indeterminate"
+        ]
+       },
+       "face": {
+        "enum": [
+         "fully",
+         "partly",
+         "mostly_hidden",
+         "hidden",
+         "not_resolvable",
+         "various"
+        ]
+       },
+       "eyes": {
+        "enum": [
+         "open",
+         "closed",
+         "downcast",
+         "not_visible",
+         "various"
+        ]
+       },
+       "posture": {
+        "enum": [
+         "standing",
+         "leaning",
+         "seated",
+         "propped",
+         "lying",
+         "kneeling",
+         "walking",
+         "bending",
+         "other",
+         "various"
+        ]
+       }
+      }
+     }
+    },
+    "if": {
+     "properties": {
+      "cat": {
+       "enum": [
+        "human_figure",
+        "animal"
+       ]
+      }
+     }
+    },
+    "then": {
+     "required": [
+      "fig"
+     ]
+    }
+   }
+  },
+  "relations": {
+   "items": {
+    "required": [
+     "rel",
+     "ids",
+     "desc"
+    ],
+    "properties": {
+     "rel": {
+      "enum": [
+       "holds",
+       "touches",
+       "looks_at",
+       "gestures",
+       "embraces",
+       "fights",
+       "faces",
+       "turned_away",
+       "moves",
+       "rests_on",
+       "contains",
+       "overlaps",
+       "other"
+      ]
+     },
+     "ids": {
+      "$ref": "#ids"
+     },
+     "desc": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "expressions": {
+   "items": {
+    "required": [
+     "q",
+     "cue",
+     "basis",
+     "ids"
+    ],
+    "properties": {
+     "q": {
+      "enum": [
+       "calm",
+       "tension",
+       "grief",
+       "joy",
+       "fear",
+       "intimacy",
+       "isolation",
+       "obliviousness",
+       "contemplation",
+       "devotion",
+       "solemnity",
+       "menace",
+       "ambiguity",
+       "other"
+      ]
+     },
+     "cue": {
+      "enum": [
+       "posture",
+       "face",
+       "gesture",
+       "gaze",
+       "spacing",
+       "light",
+       "colour",
+       "other"
+      ]
+     },
+     "basis": {
+      "type": "string"
+     },
+     "ids": {
+      "$ref": "#ids"
+     }
+    }
+   }
+  },
+  "description": {
+   "type": "string",
+   "description": "Neutral prose, 100-250 words; no identities or symbolism."
+  },
+  "structure": {
+   "required": [
+    "comp",
+    "axes",
+    "light_dark",
+    "persp",
+    "planes",
+    "cues",
+    "extent",
+    "light",
+    "framing"
+   ],
+   "properties": {
+    "shape": {
+     "enum": [
+      "tondo",
+      "oval",
+      "lunette",
+      "arched",
+      "polyptych",
+      "irregular"
+     ],
+     "description": "Default rectangle."
+    },
+    "comp": {
+     "minItems": 1,
+     "maxItems": 2,
+     "items": {
+      "enum": [
+       "pyramidal",
+       "diagonal",
+       "circular",
+       "centralised",
+       "symmetric",
+       "bands",
+       "grid",
+       "frieze",
+       "s_curve",
+       "thirds",
+       "scattered",
+       "all_over",
+       "other"
+      ]
+     },
+     "description": "[primary, secondary]."
+    },
+    "axes": {
+     "items": {
+      "enum": [
+       "horizontal",
+       "vertical",
+       "diagonal_ascending",
+       "diagonal_descending",
+       "curved",
+       "radial",
+       "converging"
+      ]
+     }
+    },
+    "persp": {
+     "required": [
+      "system",
+      "horizon_y",
+      "horizon_basis"
+     ],
+     "properties": {
+      "system": {
+       "enum": [
+        "one_point",
+        "two_point",
+        "three_point",
+        "inconsistent",
+        "oblique",
+        "hierarchical",
+        "shallow",
+        "flat",
+        "indeterminate"
+       ]
+      },
+      "vp": {
+       "items": {
+        "$ref": "#pt"
+       }
+      },
+      "horizon_y": {
+       "anyOf": [
+        {
+         "$ref": "#u"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "horizon_basis": {
+       "enum": [
+        "visible",
+        "orthogonals",
+        "floor_wall_junction",
+        "not_determinable"
+       ]
+      }
+     }
+    },
+    "planes": {
+     "description": "By position on the ground plane.",
+     "properties": {
+      "fg": {
+       "$ref": "#ids"
+      },
+      "mg": {
+       "$ref": "#ids"
+      },
+      "bg": {
+       "$ref": "#ids"
+      }
+     }
+    },
+    "cues": {
+     "items": {
+      "enum": [
+       "overlap",
+       "linear",
+       "atmospheric",
+       "scale",
+       "placement",
+       "modelling",
+       "shadows",
+       "texture_gradient",
+       "value_recession",
+       "blur"
+      ]
+     }
+    },
+    "extent": {
+     "enum": [
+      "deep",
+      "moderate",
+      "shallow",
+      "flat",
+      "ambiguous"
+     ]
+    },
+    "light": {
+     "required": [
+      "dir",
+      "quality",
+      "consistency"
+     ],
+     "properties": {
+      "dir": {
+       "enum": [
+        "upper_left",
+        "upper_right",
+        "left",
+        "right",
+        "front",
+        "back",
+        "above",
+        "internal",
+        "multiple",
+        "diffuse"
+       ]
+      },
+      "quality": {
+       "enum": [
+        "diffuse",
+        "directional_soft",
+        "directional_hard",
+        "chiaroscuro",
+        "tenebrism",
+        "raking",
+        "flat",
+        "glow",
+        "mixed"
+       ],
+       "description": "tenebrism only if mid-tones are suppressed."
+      },
+      "consistency": {
+       "enum": [
+        "consistent",
+        "selective_emphasis",
+        "deliberately_inconsistent",
+        "inconsistent"
+       ],
+       "description": "selective_emphasis: an element brighter than its position warrants (name it in salient)."
+      },
+      "sources": {
+       "items": {
+        "required": [
+         "id",
+         "lit"
+        ],
+        "properties": {
+         "id": {
+          "$ref": "#id"
+         },
+         "lit": {
+          "enum": [
+           "yes",
+           "no",
+           "indeterminate"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "framing": {
+     "items": {
+      "enum": [
+       "contained",
+       "cropped",
+       "figure_cut",
+       "internal_frame",
+       "vignette"
+      ]
+     }
+    },
+    "note": {
+     "$ref": "#note"
+    },
+    "light_dark": {
+     "enum": [
+      "light_left",
+      "light_right",
+      "light_top",
+      "light_bottom",
+      "light_centre",
+      "dark_centre",
+      "scattered",
+      "even"
+     ]
+    }
+   }
+  },
+  "formal": {
+   "description": "Exceptions to any label go in 'salient'.",
+   "required": [
+    "line",
+    "shape",
+    "form",
+    "space",
+    "value",
+    "color",
+    "texture"
+   ],
+   "properties": {
+    "line": {
+     "required": [
+      "mode",
+      "types"
+     ],
+     "properties": {
+      "mode": {
+       "enum": [
+        "linear",
+        "painterly",
+        "mixed"
+       ]
+      },
+      "types": {
+       "items": {
+        "enum": [
+         "straight",
+         "curved",
+         "contour",
+         "implied",
+         "gestural",
+         "hatched",
+         "broken"
+        ]
+       }
+      }
+     }
+    },
+    "shape": {
+     "items": {
+      "enum": [
+       "geometric",
+       "organic",
+       "angular",
+       "silhouetted",
+       "positive_negative"
+      ]
+     }
+    },
+    "form": {
+     "enum": [
+      "strong_volumetric",
+      "moderate",
+      "flat",
+      "mixed"
+     ]
+    },
+    "space": {
+     "enum": [
+      "open",
+      "enclosed",
+      "compressed",
+      "infinite",
+      "ambiguous",
+      "non_spatial"
+     ]
+    },
+    "value": {
+     "description": "If measured: key by median (<0.085 low, >0.34 high; full_range if p05<0.02 & p95>0.65); contrast p95/p05 (<8 low, >30 high).",
+     "required": [
+      "key",
+      "contrast",
+      "basis"
+     ],
+     "properties": {
+      "key": {
+       "enum": [
+        "high_key",
+        "mid_key",
+        "low_key",
+        "full_range"
+       ]
+      },
+      "contrast": {
+       "enum": [
+        "low",
+        "medium",
+        "high"
+       ]
+      },
+      "basis": {
+       "$ref": "#basis"
+      }
+     }
+    },
+    "color": {
+     "required": [
+      "temp",
+      "sat",
+      "harmony"
+     ],
+     "properties": {
+      "temp": {
+       "enum": [
+        "warm",
+        "cool",
+        "neutral",
+        "mixed"
+       ]
+      },
+      "sat": {
+       "enum": [
+        "low",
+        "medium",
+        "high",
+        "mixed"
+       ]
+      },
+      "harmony": {
+       "enum": [
+        "monochromatic",
+        "analogous",
+        "complementary",
+        "triadic",
+        "warm_cool",
+        "neutral_accent",
+        "polychrome",
+        "achromatic"
+       ]
+      }
+     }
+    },
+    "texture": {
+     "required": [
+      "surface"
+     ],
+     "properties": {
+      "surface": {
+       "enum": [
+        "smooth",
+        "brushwork",
+        "impasto",
+        "matte",
+        "glossy",
+        "craquelure",
+        "photographic",
+        "digital",
+        "indeterminable"
+       ]
+      },
+      "depicted": {
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "design": {
+   "required": [
+    "balance",
+    "contrast",
+    "emphasis",
+    "hierarchy",
+    "movement",
+    "rhythm",
+    "scale",
+    "unity"
+   ],
+   "properties": {
+    "balance": {
+     "required": [
+      "type"
+     ],
+     "properties": {
+      "type": {
+       "enum": [
+        "symmetrical",
+        "near_symmetrical",
+        "asymmetrical",
+        "radial",
+        "crystallographic",
+        "unbalanced"
+       ]
+      },
+      "means": {
+       "$ref": "#means"
+      },
+      "ids": {
+       "$ref": "#ids"
+      },
+      "note": {
+       "$ref": "#note"
+      }
+     }
+    },
+    "contrast": {
+     "$ref": "#judg"
+    },
+    "emphasis": {
+     "$ref": "#judg"
+    },
+    "hierarchy": {
+     "$ref": "#judg"
+    },
+    "movement": {
+     "$ref": "#judg",
+     "description": "Dominant direction; counter-movements go in salient."
+    },
+    "rhythm": {
+     "$ref": "#judg"
+    },
+    "scale": {
+     "$ref": "#judg"
+    },
+    "unity": {
+     "$ref": "#judg"
+    }
+   }
+  },
+  "gestalt": {
+   "additionalProperties": false,
+   "description": "List only principles that operate; omitted = absent.",
+   "properties": {
+    "figure_ground": {
+     "$ref": "#judg",
+     "description": "Score the weakest separation among primary figures."
+    },
+    "proximity": {
+     "$ref": "#judg"
+    },
+    "similarity": {
+     "$ref": "#judg"
+    },
+    "closure": {
+     "$ref": "#judg"
+    },
+    "continuity": {
+     "$ref": "#judg"
+    },
+    "common_fate": {
+     "$ref": "#judg",
+     "description": "Shared implied motion only; static similar poses are similarity."
+    },
+    "pragnanz": {
+     "$ref": "#judg"
+    },
+    "symmetry": {
+     "$ref": "#judg"
+    },
+    "common_region": {
+     "$ref": "#judg"
+    }
+   }
+  },
+  "lum_color": {
+   "required": [
+    "grayscale",
+    "contrasts"
+   ],
+   "properties": {
+    "grayscale": {
+     "enum": [
+      "holds",
+      "partly_holds",
+      "fails"
+     ]
+    },
+    "contrasts": {
+     "maxItems": 4,
+     "items": {
+      "required": [
+       "hi",
+       "lo",
+       "basis",
+       "mag"
+      ],
+      "properties": {
+       "hi": {
+        "$ref": "#id"
+       },
+       "lo": {
+        "$ref": "#id"
+       },
+       "basis": {
+        "$ref": "#basis"
+       },
+       "ratio": {
+        "type": "number",
+        "minimum": 1
+       },
+       "mag": {
+        "enum": [
+         "near_equal",
+         "slight",
+         "clear",
+         "strong",
+         "extreme"
+        ],
+        "description": "<=1.25x, 1.25-2, 2-4, 4-10, >10."
+       },
+       "note": {
+        "$ref": "#note"
+       }
+      },
+      "if": {
+       "properties": {
+        "basis": {
+         "const": "estimate"
+        }
+       }
+      },
+      "then": {
+       "not": {
+        "required": [
+         "ratio"
+        ]
+       }
+      },
+      "else": {
+       "required": [
+        "ratio"
+       ]
+      }
+     }
+    },
+    "equilum": {
+     "description": "Adjacent areas within 1.25x luminance.",
+     "items": {
+      "required": [
+       "ids",
+       "basis",
+       "effect"
+      ],
+      "properties": {
+       "ids": {
+        "$ref": "#ids",
+        "minItems": 2
+       },
+       "basis": {
+        "$ref": "#basis"
+       },
+       "effect": {
+        "enum": [
+         "vibration",
+         "flattening",
+         "soft_edges",
+         "figure_dissolves",
+         "spatial_ambiguity"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "attention": {
+   "required": [
+    "path",
+    "competing"
+   ],
+   "properties": {
+    "path": {
+     "minItems": 3,
+     "maxItems": 7,
+     "items": {
+      "required": [
+       "id",
+       "why"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#id"
+       },
+       "why": {
+        "enum": [
+         "luminance",
+         "colour",
+         "face",
+         "text",
+         "isolation",
+         "lines",
+         "size",
+         "centre",
+         "detail",
+         "gaze"
+        ]
+       }
+      }
+     }
+    },
+    "competing": {
+     "enum": [
+      "single_dominant",
+      "two_competing",
+      "several",
+      "diffuse"
+     ]
+    }
+   }
+  },
+  "viewer": {
+   "required": [
+    "vert",
+    "horiz",
+    "dist",
+    "relation"
+   ],
+   "properties": {
+    "vert": {
+     "enum": [
+      "eye_level",
+      "high",
+      "low",
+      "birds_eye",
+      "worms_eye",
+      "multiple",
+      "indeterminate"
+     ],
+     "description": "Must match horizon_y against standing figures."
+    },
+    "horiz": {
+     "enum": [
+      "frontal",
+      "oblique",
+      "profile",
+      "multiple"
+     ]
+    },
+    "dist": {
+     "enum": [
+      "extreme_close",
+      "close",
+      "medium",
+      "long",
+      "extreme_long"
+     ],
+     "description": "close=head-shoulders; medium=to waist; long=full figure."
+    },
+    "relation": {
+     "enum": [
+      "addressed",
+      "witness",
+      "hidden_voyeur",
+      "excluded",
+      "devotional"
+     ]
+    }
+   }
+  },
+  "grammar": {
+   "description": "Kress & van Leeuwen; Western conventions.",
+   "required": [
+    "gaze",
+    "info",
+    "connection",
+    "modality"
+   ],
+   "properties": {
+    "gaze": {
+     "items": {
+      "required": [
+       "id",
+       "type",
+       "target"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#id"
+       },
+       "type": {
+        "enum": [
+         "demand",
+         "offer",
+         "not_visible"
+        ]
+       },
+       "target": {
+        "enum": [
+         "viewer",
+         "other_figure",
+         "object",
+         "out_of_frame",
+         "inward",
+         "indeterminate"
+        ]
+       }
+      }
+     }
+    },
+    "info": {
+     "description": "Support for each zone reading; absent = not evident.",
+     "properties": {
+      "given_new": {
+       "$ref": "#strength"
+      },
+      "ideal_real": {
+       "$ref": "#strength"
+      },
+      "centre_margin": {
+       "$ref": "#strength"
+      }
+     }
+    },
+    "connection": {
+     "enum": [
+      "strong",
+      "weak",
+      "disconnected"
+     ],
+     "description": "By dividers and value/light; must agree with common_region."
+    },
+    "modality": {
+     "enum": [
+      "photographic",
+      "naturalistic",
+      "stylised",
+      "schematic",
+      "abstract"
+     ]
+    }
+   }
+  },
+  "salient": {
+   "minItems": 1,
+   "description": "What labels miss: exceptions, absences, counter-movements, conflicting cues. 3-8, factual.",
+   "items": {
+    "required": [
+     "kind",
+     "obs",
+     "ids",
+     "field",
+     "basis",
+     "sig"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "exception",
+       "absence",
+       "occlusion",
+       "counter_movement",
+       "local_variation",
+       "measured_contrast",
+       "conflicting_cues",
+       "ambiguity",
+       "artefact",
+       "other"
+      ]
+     },
+     "obs": {
+      "type": "string"
+     },
+     "ids": {
+      "$ref": "#ids"
+     },
+     "field": {
+      "type": "string"
+     },
+     "basis": {
+      "$ref": "#basis"
+     },
+     "sig": {
+      "enum": [
+       "high",
+       "medium",
+       "low"
+      ]
+     }
+    }
+   }
+  },
+  "formal_analysis": {
+   "type": "string",
+   "description": "150-300 words citing IDs; nothing new, no unmeasured numbers."
+  },
+  "context": {
+   "description": "Omit any claim that is unknown.",
+   "properties": {
+    "title": {
+     "$ref": "#claim"
+    },
+    "artist": {
+     "$ref": "#claim"
+    },
+    "date": {
+     "$ref": "#claim",
+     "description": "Costume gives a date after which, not a date."
+    },
+    "place_depicted": {
+     "$ref": "#claim"
+    },
+    "place_made": {
+     "$ref": "#claim"
+    },
+    "school": {
+     "$ref": "#claim"
+    },
+    "dims": {
+     "$ref": "#claim"
+    },
+    "function": {
+     "$ref": "#claim"
+    },
+    "patron": {
+     "$ref": "#claim"
+    },
+    "provenance": {
+     "$ref": "#claim"
+    },
+    "condition": {
+     "items": {
+      "required": [
+       "issue",
+       "region",
+       "cause"
+      ],
+      "properties": {
+       "issue": {
+        "enum": [
+         "craquelure",
+         "losses",
+         "retouching",
+         "varnish",
+         "fading",
+         "abrasion",
+         "tears",
+         "darkening"
+        ]
+       },
+       "region": {
+        "$ref": "#region"
+       },
+       "ids": {
+        "$ref": "#ids"
+       },
+       "cause": {
+        "enum": [
+         "object",
+         "reproduction",
+         "indeterminate"
+        ]
+       },
+       "note": {
+        "$ref": "#note"
+       }
+      }
+     }
+    },
+    "tech_evidence": {
+     "items": {
+      "enum": [
+       "pentimenti",
+       "underdrawing",
+       "visible_ground",
+       "canvas_weave",
+       "brushwork_direction",
+       "tool_marks",
+       "signature",
+       "inscription"
+      ]
+     }
+    }
+   }
+  },
+  "iconographic": {
+   "required": [
+    "genre",
+    "subject"
+   ],
+   "properties": {
+    "genre": {
+     "enum": [
+      "religious",
+      "mythological",
+      "historical",
+      "literary",
+      "allegory",
+      "portrait",
+      "genre_scene",
+      "landscape",
+      "still_life",
+      "abstract",
+      "other"
+     ]
+    },
+    "subject": {
+     "$ref": "#claim"
+    },
+    "figures": {
+     "items": {
+      "required": [
+       "id",
+       "identity",
+       "basis",
+       "conf"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#id"
+       },
+       "identity": {
+        "type": "string"
+       },
+       "basis": {
+        "enum": [
+         "attribute",
+         "inscription",
+         "narrative",
+         "convention",
+         "metadata",
+         "recognition"
+        ]
+       },
+       "conf": {
+        "$ref": "#conf"
+       },
+       "against": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "symbols": {
+     "items": {
+      "required": [
+       "id",
+       "meaning",
+       "tradition",
+       "conf"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#id"
+       },
+       "meaning": {
+        "type": "string"
+       },
+       "tradition": {
+        "type": "string"
+       },
+       "conf": {
+        "$ref": "#conf",
+        "description": "Not above the identification's confidence."
+       },
+       "needs": {
+        "type": "string",
+        "description": "Identification it depends on, e.g. 'E12 is a flower'."
+       }
+      }
+     }
+    },
+    "texts": {
+     "items": {
+      "type": "string"
+     },
+     "description": "Each prefixed provided:, inscription:, researched: or proposed:."
+    }
+   }
+  },
+  "interpretation": {
+   "required": [
+    "context_basis",
+    "readings",
+    "limits"
+   ],
+   "properties": {
+    "context": {
+     "type": "string"
+    },
+    "context_basis": {
+     "enum": [
+      "provided",
+      "researched",
+      "general_knowledge",
+      "none"
+     ]
+    },
+    "sources": {
+     "items": {
+      "type": "string"
+     }
+    },
+    "readings": {
+     "minItems": 1,
+     "items": {
+      "required": [
+       "level",
+       "theme",
+       "claim",
+       "evidence",
+       "conf"
+      ],
+      "properties": {
+       "level": {
+        "enum": [
+         "iconographic",
+         "iconological"
+        ]
+       },
+       "theme": {
+        "enum": [
+         "devotional",
+         "mortality",
+         "power_status",
+         "gender_body",
+         "class",
+         "nature",
+         "everyday",
+         "love_desire",
+         "violence",
+         "identity",
+         "modernity",
+         "history",
+         "representation",
+         "other"
+        ]
+       },
+       "claim": {
+        "type": "string"
+       },
+       "premises": {
+        "items": {
+         "type": "string"
+        },
+        "description": "A low-confidence premise caps the reading at low."
+       },
+       "evidence": {
+        "minItems": 1,
+        "items": {
+         "required": [
+          "field",
+          "ids",
+          "obs"
+         ],
+         "properties": {
+          "field": {
+           "type": "string"
+          },
+          "ids": {
+           "$ref": "#ids"
+          },
+          "obs": {
+           "type": "string"
+          },
+          "caveat": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "conf": {
+        "$ref": "#conf"
+       }
+      }
+     }
+    },
+    "alternatives": {
+     "items": {
+      "type": "string"
+     }
+    },
+    "ruled_out": {
+     "items": {
+      "required": [
+       "reading",
+       "reason"
+      ],
+      "properties": {
+       "reading": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       },
+       "ids": {
+        "$ref": "#ids"
+       }
+      }
+     }
+    },
+    "limits": {
+     "type": "string"
+    }
+   },
+   "if": {
+    "properties": {
+     "context_basis": {
+      "const": "researched"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "sources"
+    ]
+   }
+  },
+  "uncertainty": {
+   "items": {
+    "required": [
+     "field",
+     "issue",
+     "fix"
+    ],
+    "properties": {
+     "field": {
+      "type": "string"
+     },
+     "issue": {
+      "type": "string"
+     },
+     "fix": {
+      "enum": [
+       "zoom",
+       "better_image",
+       "metadata",
+       "research",
+       "technical",
+       "none"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "if": {
+  "properties": {
+   "measurements": {
+    "type": "null"
+   }
+  }
+ },
+ "then": {
+  "properties": {
+   "formal": {
+    "properties": {
+     "value": {
+      "properties": {
+       "basis": {
+        "const": "estimate"
+       }
+      }
+     }
+    }
+   },
+   "lum_color": {
+    "properties": {
+     "contrasts": {
+      "items": {
+       "properties": {
+        "basis": {
+         "const": "estimate"
+        }
+       }
+      }
+     },
+     "equilum": {
+      "items": {
+       "properties": {
+        "basis": {
+         "const": "estimate"
+        }
+       }
+      }
+     }
+    }
+   },
+   "salient": {
+    "items": {
+     "properties": {
+      "basis": {
+       "const": "estimate"
+      },
+      "kind": {
+       "not": {
+        "const": "measured_contrast"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

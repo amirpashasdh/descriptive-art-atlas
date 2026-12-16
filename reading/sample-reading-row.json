@@ -1,0 +1,32 @@
+{
+  "_comment": "The `readings` table row for this painting. The reading itself is the `json` column, shipped separately as sample-reading.json. Catalogue fields come from the `artworks` table.",
+  "artwork_id": 4742,
+  "image_url": "https://images.metmuseum.org/CRDImages/ad/original/DP256059.jpg",
+  "image_kind": "full",
+  "model": "z-ai/glm-5.3-flash",
+  "schema_v": "3.1",
+  "reasoning": "medium",
+  "provider": "Fireworks",
+  "valid": 1,
+  "n_errors": 0,
+  "repairs": "[\"context_patron_dropped\", \"fig_stubbed\", \"ratio_dropped\"]",
+  "n_elements": 11,
+  "genre": "literary",
+  "quality": "good",
+  "in_tokens": 8558,
+  "out_tokens": 5228,
+  "reason_tokens": 0,
+  "cost": 0.00194885,
+  "latency_s": 46.63408875465393,
+  "attempts": 1,
+  "created_at": "2026-12-11T14:51:11+00:00",
+  "json": "<15.2 KB — see sample-reading.json>",
+  "_artworks_table": {
+    "title": "\"King Lear,\" Act I, Scene I",
+    "date_text": "1898",
+    "inventory_number": "13.140",
+    "department": "The American Wing",
+    "institution": "The Met",
+    "credit_line": "Gift of George A. Hearn, 1913"
+  }
+}

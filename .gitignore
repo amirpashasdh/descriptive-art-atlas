@@ -1,0 +1,44 @@
+# Secrets — never commit. reading/.env holds the OpenRouter API key.
+.env
+*.env
+!.env.example
+
+# The database is 368 MB: over GitHub's 100 MB file limit, and a binary that
+# diffs badly. data/export/ is the published form; art.db is rebuildable from it.
+*.db
+*.db-shm
+*.db-wal
+
+# Run logs — large, noisy, machine-specific
+data/*.log
+
+# Superseded by data/export/
+data/*.csv
+!data/export/*.csv.gz
+
+# Exploratory runs from early experiments, kept locally
+reading/effort_compare/
+reading/zai_flash_*.json
+reading/rep_v*.json
+reading/rep_v*.log
+reading/run_v*.log
+reading/free_retry.log
+reading/retry_free.sh
+reading/zai_test.py
+reading/example_v1.1.json
+reading/claudecode_reading.json
+reading/palette_computed.json
+reading/amore_crop.jpg
+reading/artwork_reading.schema.json
+reading/artwork_reading_v1.1.schema.json
+
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+
+# Browse UI — kept local for now, published separately when it's ready
+webapp/
+
+# Local editor/tooling config (contains absolute paths)
+.claude/
